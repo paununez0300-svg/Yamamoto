@@ -90,7 +90,7 @@ Lo que pidió Pau: **"limpio, sencillo pero dinámico"**. Mismo sistema visual e
 
 ## Datos del evento (ronqueo, diciembre 2026)
 
-Primer Ronqueo by Yamamoto · Chef Yusuke Kogure × Chef Ricardo Arce · 3 de diciembre, 7:30 pm · cena maridaje de 7 tiempos · **6 sakes** (el póster dice 4, pero Pau confirmó 6) · música en vivo · $2,800 MXN, servicio incluido · reservar vía WhatsApp. No inventes datos (fecha, precio, cupo): si el chef no los dice y no hay póster, pregúntale a Pau.
+Primer Ronqueo by Yamamoto · Chef Yusuke Kogure × Chef Ricardo Arce · 3 de diciembre, 7:30 pm · cena maridaje de 7 tiempos · **6 sakes** (el póster dice 4, pero Pau confirmó 6) · música en vivo · $2,400 MXN, servicio incluido (antes era $2,800; Pau lo cambió) · reservar vía WhatsApp. No inventes datos (fecha, precio, cupo): si el chef no los dice y no hay póster, pregúntale a Pau.
 
 ## Proceso y aprobación
 
