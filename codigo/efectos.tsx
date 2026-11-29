@@ -49,7 +49,7 @@ export const rompeMarco = (frame: number, t0: number, hasta: number, caja: Caja 
   };
 };
 export const MarcoTarjeta: React.FC<{p: number; caja: Caja; color: string; fondo: string; parte: 'fondo' | 'borde'}> = ({p, caja, color, fondo, parte}) => p < 0.01 ? null : parte === 'fondo'
-  ? <AbsoluteFill style={{background: fondo, opacity: p}} />
+  ? <AbsoluteFill style={{background: fondo}} /> // opaco: el recorte ya hace la transición (si no, se asoma el fondo oscuro)
   : <div style={{position: 'absolute', left: caja.x - 8, top: caja.y - 8, width: caja.w + 16, height: caja.h + 16, borderRadius: 34, border: `8px solid ${color}`, opacity: p}} />;
 
 // ---------------------------------------------------------------- 2 · La cámara atraviesa una palabra
