@@ -67,16 +67,17 @@ export const Atraviesa: React.FC<{t: number; palabra: string; color: string; fon
 };
 
 // ---------------------------------------------------------------- 3 · Letras de cristal 3D (detrás)
-export const LetrasCristal: React.FC<{t: number; hasta: number; texto: string; y: number; font: string; borde: string; brillo: string; tam?: number}> = ({t, hasta, texto, y, font, borde, brillo, tam = 260}) => {
+// relleno: color sólido para que se lea fuerte (por defecto, vidrio translúcido); fondo3d: color de la profundidad
+export const LetrasCristal: React.FC<{t: number; hasta: number; texto: string; y: number; font: string; borde: string; brillo: string; tam?: number; relleno?: string; fondo3d?: string}> = ({t, hasta, texto, y, font, borde, brillo, tam = 260, relleno, fondo3d}) => {
   const frame = useCurrentFrame();
   if (frame < fr(t) || frame > fr(hasta)) return null;
-  const capa = (dx: number, dy: number, op: number) => (
+  const capa = (dx: number, dy: number, op: number, frente = false) => (
     <span style={{position: 'absolute', left: 0, right: 0, textAlign: 'center', transform: `translate(${dx}px, ${dy}px)`, fontFamily: font, fontWeight: 800, fontSize: tam, letterSpacing: -6,
-      color: 'rgba(255,255,255,0.10)', WebkitTextStroke: `3px ${borde}`, opacity: op}}>{texto}</span>
+      color: relleno ? (frente ? relleno : fondo3d ?? borde) : 'rgba(255,255,255,0.10)', WebkitTextStroke: `3px ${relleno && !frente ? fondo3d ?? borde : borde}`, opacity: op}}>{texto}</span>
   );
   return (
     <div style={{position: 'absolute', top: y, left: 0, right: 0, height: tam * 1.1, ...slideUp(frame, t, {salida: hasta, distancia: 60})}}>
-      {capa(14, 14, 0.35)}{capa(7, 7, 0.6)}{capa(0, 0, 1)}
+      {relleno ? <>{capa(16, 16, 1)}{capa(11, 11, 1)}{capa(6, 6, 1)}</> : <>{capa(14, 14, 0.35)}{capa(7, 7, 0.6)}</>}{capa(0, 0, 1, true)}
       <span style={{position: 'absolute', left: 0, right: 0, textAlign: 'center', fontFamily: font, fontWeight: 800, fontSize: tam, letterSpacing: -6, color: 'transparent', WebkitTextStroke: `1.5px ${brillo}`, transform: 'translate(-3px,-3px)'}}>{texto}</span>
     </div>
   );
