@@ -141,7 +141,7 @@ export const CelularVivo: React.FC<{t: number; hasta: number; x: number; y: numb
 ({t, hasta, x, y, usuario, seguidores, publicaciones, colores, marco, pantalla, tinta, acento, font, escala = 1}) => {
   const frame = useCurrentFrame();
   if (frame < fr(t) || frame > fr(hasta)) return null;
-  const scroll = EASE(interpolate(frame, [fr(t) + 12, fr(hasta)], [0, 1], cl)) * 140;
+  const scroll = EASE(interpolate(frame, [fr(t) + 12, fr(hasta)], [0, 1], cl)) * 70;
   const W = 330, H = 660;
   return (
     <div style={{position: 'absolute', left: x, top: y, transform: `scale(${escala})`, transformOrigin: 'left top', ...slideUp(frame, t, {salida: hasta, distancia: 120})}}>
@@ -177,7 +177,7 @@ export const GraficoCrece: React.FC<{t: number; hasta: number; x: number; y: num
     <div style={{position: 'absolute', left: x, top: y, width: 420, ...slideUp(frame, t, {salida: hasta, distancia: 80})}}>
       <div style={{background: fondo, borderRadius: 26, padding: '22px 24px', boxShadow: '0 16px 40px rgba(0,0,0,.25)'}}>
         <div style={{fontFamily: font, fontWeight: 700, fontSize: 22, letterSpacing: 2, color: tinta, opacity: 0.7, marginBottom: 14}}>{titulo}</div>
-        <div style={{display: 'flex', alignItems: 'flex-end', gap: 14, height: 200}}>
+        <div style={{display: 'flex', alignItems: 'flex-end', gap: 14, height: 260}}>
           {barras.map((b, i) => {
             const g = prog(frame, t + 0.3 + i * 0.25, 0.6);
             const h = b.valor === null ? 60 : 30 + 160 * (b.valor / max);
