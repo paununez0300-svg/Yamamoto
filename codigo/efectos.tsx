@@ -33,21 +33,24 @@ export const prog = (frame: number, t0: number, dur = 0.45) => EASE(interpolate(
 export type Paleta = {fondo: string; tinta: string; acento: string; acento2: string; papel: string; letra: string; mano?: string};
 
 // ---------------------------------------------------------------- 1 · Rompe el marco
-// Devuelve la transformación para el video de fondo (encogido en tarjeta) y el recorte de la tarjeta.
-// Uso: <AbsoluteFill style={rompeMarco.fondo}> <video/> </AbsoluteFill> + <Persona style={rompeMarco.persona}/> (sin recorte).
-export const rompeMarco = (frame: number, t0: number, hasta: number, caja = {x: 110, y: 930, w: 860, h: 700}) => {
+// El video se encoge (escala) y se recorta a una tarjeta; la persona se encoge igual pero solo se
+// recorta a los lados y abajo, así la cabeza sale por arriba del borde. Los recortes van en
+// coordenadas de pantalla: ponlos en un contenedor SIN transformación y la escala en uno interior.
+//   <AbsoluteFill style={{clipPath: rm.clipVideo}}><AbsoluteFill style={{transform: `scale(${rm.escala})`, transformOrigin: rm.origen}}> video </AbsoluteFill></AbsoluteFill>
+//   ...igual con la persona y rm.clipPersona. <MarcoTarjeta> pinta el fondo (antes del video) y el borde (después).
+export type Caja = {x: number; y: number; w: number; h: number};
+export const rompeMarco = (frame: number, t0: number, hasta: number, caja: Caja = {x: 140, y: 990, w: 760, h: 500}, escala = 0.8) => {
   const p = prog(frame, t0, 0.6) * (1 - prog(frame, hasta - 0.6, 0.6));
-  const s = 1 - 0.2 * p;
-  const tr = `scale(${s})`;
-  const clip = p > 0.001 ? `inset(${caja.y * p}px ${(1080 - caja.x - caja.w) * p}px ${(1920 - caja.y - caja.h) * p}px ${caja.x * p}px round ${28 * p}px)` : undefined;
-  return {p, video: {transform: tr, transformOrigin: '50% 45%', clipPath: clip} as React.CSSProperties, persona: {transform: tr, transformOrigin: '50% 45%'} as React.CSSProperties, caja};
+  const r = (1080 - caja.x - caja.w) * p, ab = (1920 - caja.y - caja.h) * p, iz = caja.x * p, ar = caja.y * p;
+  return {
+    p, caja, escala: 1 - (1 - escala) * p, origen: '50% 45%',
+    clipVideo: p > 0.001 ? `inset(${ar}px ${r}px ${ab}px ${iz}px round ${28 * p}px)` : undefined,
+    clipPersona: p > 0.001 ? `inset(0px ${r}px ${ab}px ${iz}px)` : undefined,
+  };
 };
-export const MarcoTarjeta: React.FC<{p: number; caja: {x: number; y: number; w: number; h: number}; color: string; fondo: string}> = ({p, caja, color, fondo}) => p < 0.01 ? null : (
-  <>
-    <AbsoluteFill style={{background: fondo, opacity: p}} />
-    <div style={{position: 'absolute', left: caja.x - 10, top: caja.y - 10, width: caja.w + 20, height: caja.h + 20, borderRadius: 34, border: `10px solid ${color}`, opacity: p}} />
-  </>
-);
+export const MarcoTarjeta: React.FC<{p: number; caja: Caja; color: string; fondo: string; parte: 'fondo' | 'borde'}> = ({p, caja, color, fondo, parte}) => p < 0.01 ? null : parte === 'fondo'
+  ? <AbsoluteFill style={{background: fondo, opacity: p}} />
+  : <div style={{position: 'absolute', left: caja.x - 8, top: caja.y - 8, width: caja.w + 16, height: caja.h + 16, borderRadius: 34, border: `8px solid ${color}`, opacity: p}} />;
 
 // ---------------------------------------------------------------- 2 · La cámara atraviesa una palabra
 export const Atraviesa: React.FC<{t: number; palabra: string; color: string; font: string; dur?: number}> = ({t, palabra, color, font, dur = 0.7}) => {
@@ -80,7 +83,7 @@ export const LetrasCristal: React.FC<{t: number; hasta: number; texto: string; y
 };
 
 // ---------------------------------------------------------------- 4 · Órbita (se parte en atrás / frente)
-export type ItemOrbita = {texto: string; fondo: string; color: string};
+export type ItemOrbita = {texto: string; fondo: string; color: string; t?: number}; // t: cuándo aparece (si se nombra al hablar)
 export const Orbita: React.FC<{t: number; hasta: number; items: ItemOrbita[]; cx: number; cy: number; rx: number; ry: number; capa: 'atras' | 'frente'; font: string; vueltas?: number}> = ({t, hasta, items, cx, cy, rx, ry, capa, font, vueltas = 0.5}) => {
   const frame = useCurrentFrame();
   if (frame < fr(t) || frame > fr(hasta)) return null;
@@ -95,7 +98,7 @@ export const Orbita: React.FC<{t: number; hasta: number; items: ItemOrbita[]; cx
         const x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a);
         const esc = 0.82 + 0.18 * (Math.sin(a) + 1) / 2;
         return (
-          <div key={i} style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) scale(${esc})`, opacity: op * (frente ? 1 : 0.75), background: it.fondo, color: it.color,
+          <div key={i} style={{position: 'absolute', left: x, top: y, transform: `translate(-50%,-50%) scale(${esc})`, opacity: op * (frente ? 1 : 0.75) * (it.t !== undefined ? (fadeIn(frame, it.t).opacity as number) : 1), background: it.fondo, color: it.color,
             fontFamily: font, fontWeight: 800, fontSize: 40, letterSpacing: -1, padding: '10px 22px 14px', borderRadius: 40, whiteSpace: 'nowrap', boxShadow: '0 10px 26px rgba(0,0,0,.22)'}}>{it.texto}</div>
         );
       })}
@@ -108,9 +111,8 @@ export const InterfazFlotante: React.FC<{t: number; hasta: number; x: number; y:
   const frame = useCurrentFrame();
   if (frame < fr(t) || frame > fr(hasta)) return null;
   const mov = desde === 'izq' ? slideLeft(frame, t, {salida: hasta, distancia: 70}) : slideUp(frame, t, {salida: hasta, distancia: 70});
-  const flota = Math.sin(frame / 22) * 4; // flotación mínima (no se mece: solo sube y baja 4 px)
   return (
-    <div style={{position: 'absolute', left: x, top: y + flota, width: w, ...mov}}>
+    <div style={{position: 'absolute', left: x, top: y, width: w, ...mov}}>
       <div style={{background: fondo, borderRadius: 26, padding: '20px 24px', boxShadow: '0 16px 40px rgba(0,0,0,.25)'}}>{children}</div>
     </div>
   );
