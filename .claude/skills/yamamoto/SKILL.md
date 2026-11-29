@@ -64,7 +64,7 @@ Pau los adoptó de una referencia (reel "5 criterios que le debes dar a Claude p
 
 ## Catálogo de 10 efectos para que el video no se vea plano (obligatorio pensarlo en TODOS los videos)
 
-Referencia de Pau (reel DfDOvols8DU, nov 2026). Código listo en `editor-video/src/efectos.tsx` (copia en `codigo/` de cada repo de marca). Cada reel nuevo debe usar **3–5 de estos efectos**, cada uno donde ilustre lo que se dice, **máximo uno por sección** y siempre con los colores/fuentes de la marca:
+Referencia de Pau (reel DfDOvols8DU, nov 2026). Código listo en `editor-video/src/efectos.tsx` (copia en `codigo/` de cada repo de marca). Cada reel nuevo usa **un efecto por sección del guion** (en un reel de 30 s salen 5–8), cada uno donde ilustre lo que se dice y nunca dos a la vez y siempre con los colores/fuentes de la marca:
 
 | # | Efecto | Componente | Cuándo usarlo |
 |---|---|---|---|

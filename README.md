@@ -22,4 +22,4 @@ Código listo en `codigo/movimiento.ts` (va en `editor-video/src/movimiento.ts` 
 
 ## Catálogo de 10 efectos (para que no se vea plano)
 
-`efectos.tsx`: rompe el marco, la cámara atraviesa una palabra, letras de cristal 3D, órbita, interfaces flotantes, muro de titulares, celular con vida, gráfico que crece, garabatos vivos y zoom digital. 3–5 por reel, uno por sección, detrás de la persona y con los criterios de animación. Detalle en la skill.
+`efectos.tsx`: rompe el marco, la cámara atraviesa una palabra, letras de cristal 3D, órbita, interfaces flotantes, muro de titulares, celular con vida, gráfico que crece, garabatos vivos y zoom digital. Uno por sección (5–8 en un reel de 30 s), detrás de la persona y con los criterios de animación. Detalle en la skill.
