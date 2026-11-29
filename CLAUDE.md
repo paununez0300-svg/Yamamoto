@@ -8,4 +8,5 @@
   3. Motion blur mientras algo se mueve.
   4. Confirma la plataforma y respeta sus zonas seguras (`ZONA_SEGURA`, `dentroDeZona()`): Instagram Reels deja libre x 60–930, y 220–1500.
   5. Identidad de la marca: solo sus fuentes y colores, y su lista de lo que nunca se hace.
+- **Efectos (catálogo de 10, `src/efectos.tsx`):** rompe el marco, la cámara atraviesa una palabra, letras de cristal 3D, órbita, interfaces flotantes, muro de titulares, celular con vida, gráfico que crece, garabatos vivos y zoom digital. Usa 3–5 por reel, uno por sección y solo si ilustra lo que se dice; detrás de la persona, con los criterios de animación y los colores de la marca.
 - Siempre: panel de aprobación antes de exportar; stickers detrás de la persona; subtítulos palabra por palabra y sencillos; cortes no más rápidos que uno cada ~2 s.

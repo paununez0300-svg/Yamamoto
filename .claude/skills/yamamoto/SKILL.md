@@ -62,6 +62,25 @@ Pau los adoptó de una referencia (reel "5 criterios que le debes dar a Claude p
 
 **En código:** `import {slideLeft, slideUp, fadeIn, EASE, ZONA_SEGURA, dentroDeZona} from '../movimiento';` → `style={slideUp(frame, t0, {salida: hasta})}`. El texto que se escribe letra por letra (con tecla) sigue permitido, porque no es animación de movimiento; cada palabra que aparece puede entrar con `fadeIn`.
 
+## Catálogo de 10 efectos para que el video no se vea plano (obligatorio pensarlo en TODOS los videos)
+
+Referencia de Pau (reel DfDOvols8DU, nov 2026). Código listo en `editor-video/src/efectos.tsx` (copia en `codigo/` de cada repo de marca). Cada reel nuevo debe usar **3–5 de estos efectos**, cada uno donde ilustre lo que se dice, **máximo uno por sección** y siempre con los colores/fuentes de la marca:
+
+| # | Efecto | Componente | Cuándo usarlo |
+|---|---|---|---|
+| 1 | **Rompe el marco**: el video se encoge en una tarjeta y la persona se sale por arriba | `rompeMarco()` + `MarcoTarjeta` | presentar un sistema, un "antes/después", una idea clave |
+| 2 | **La cámara atraviesa una palabra** gigante | `Atraviesa` | transición entre secciones (no más de 1 por video) |
+| 3 | **Letras de cristal 3D** detrás de la persona | `LetrasCristal` | palabra del CTA, nombre de la serie, número grande |
+| 4 | **Órbita**: elementos que giran alrededor y pasan por detrás | `Orbita` (dos capas: `atras` antes de la persona, `frente` después) | listas cortas (3–5 piezas de un sistema) |
+| 5 | **Interfaces flotantes** a un lado | `InterfazFlotante` | métricas, notificaciones, resultados |
+| 6 | **Muro de titulares** detrás | `MuroTitulares` | reglas, misión, puntos que se acumulan |
+| 7 | **Celular con vida** (perfil + feed que se mueve) | `CelularVivo` | hablar de una cuenta, un perfil, una app |
+| 8 | **Gráfico que crece** | `GraficoCrece` | números y crecimiento. Solo datos reales; lo que no se sabe va como "?" |
+| 9 | **Garabatos vivos** que se dibujan solos | `Garabato` | subrayar, encerrar, tachar o señalar algo que se dice |
+| 10 | **Zoom digital** con esquinas de cámara y "×1.3" | `zoomDigital()` + `MarcoCamara` | remate o frase corta ("eso es todo") |
+
+Cómo se combinan con los criterios de animación: las entradas y salidas siguen siendo solo slideLeft / slideUp / fadeIn con `EASE` y motion blur; los movimientos propios del efecto (órbita, scroll del celular, barras, trazos, zoom) también van con `EASE`, lentos y sin rebotes. Todo lo que no sea subtítulo va **detrás de la persona** (capa recortada con `persona.py`) salvo la mitad frontal de la órbita, y dentro de `ZONA_SEGURA`. Los subtítulos siguen palabra por palabra y limpios encima de todo. Antes de exportar, el panel de aprobación lista qué efecto va en cada sección.
+
 ## Estructura y ritmo (ad de evento)
 
 1. **Apertura (0–4 s)** sobre el chef: letras YAMAMOTO + `Divisor` con emblema + dato clave en `Caps` (p. ej. "3 DE DICIEMBRE · 7:30 PM").

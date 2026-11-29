@@ -19,3 +19,7 @@ Regla principal: limpio, sencillo pero dinámico. Mismo sistema visual en todos 
 5. Identidad de la marca: fuentes, colores y lo que nunca se hace.
 
 Código listo en `codigo/movimiento.ts` (va en `editor-video/src/movimiento.ts` del repo PauTheCreative). Los videos ya aprobados no se tocaron; aplica a los nuevos.
+
+## Catálogo de 10 efectos (para que no se vea plano)
+
+`efectos.tsx`: rompe el marco, la cámara atraviesa una palabra, letras de cristal 3D, órbita, interfaces flotantes, muro de titulares, celular con vida, gráfico que crece, garabatos vivos y zoom digital. 3–5 por reel, uno por sección, detrás de la persona y con los criterios de animación. Detalle en la skill.
