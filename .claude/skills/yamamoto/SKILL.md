@@ -50,6 +50,18 @@ Lo que pidió Pau: **"limpio, sencillo pero dinámico"**. Mismo sistema visual e
 - El audio va en una capa aparte (`<Audio>` del video base) y el video va `muted`, para que la voz siga sonando sobre las tarjetas a pantalla completa.
 - **Revisa huecos en el audio original:** el video del ronqueo traía ~0.45 s de silencio digital (−80 dB) a media frase y Pau lo oyó como "se corta el audio". Mide el RMS por cada 25 ms al final de cada frase y corta esos huecos con `corte_base.py`, sin cambiar el `--pad` (cambiarlo mueve todos los tiempos).
 
+## Criterios de animación: que no parezca editado con IA (obligatorio en TODOS los videos)
+
+Pau los adoptó de una referencia (reel "5 criterios que le debes dar a Claude para que tus videos no parezcan editados con IA", nov 2026). Mandan sobre cualquier animación anterior de esta skill.
+
+1. **No sobreanimar: solo tres animaciones.** `slideLeft`, `slideUp` y `fadeIn` (y su salida). Nada de rebotes (`spring` con rebote), giros, temblores, escalas que se pasan ni elementos que se mecen. Si una animación no es una de las tres, no va.
+2. **Ease in + ease out en todo.** Todo arranca y frena suave con la misma curva (`EASE` = bezier 0.42, 0, 0.58, 1), ~0.45 s por entrada o salida. Nunca movimiento lineal ni cortes de golpe en gráficos.
+3. **Motion blur siempre.** Mientras algo se mueve lleva desenfoque proporcional a su velocidad; en reposo, cero. Ya viene en `slideLeft`/`slideUp` de `editor-video/src/movimiento.ts`.
+4. **Zonas seguras de la plataforma.** Pregunta o confirma para qué red es el video. Nada de texto ni gráficos en la interfaz: Instagram Reels deja libre `x 60–930, y 220–1500` (sin la barra de arriba, los botones de la derecha ni el caption de abajo); TikTok y Shorts en `ZONA_SEGURA`. Revisa cada gráfico con `dentroDeZona()` antes del render.
+5. **Identidad.** Usa solo las fuentes, colores y reglas de la marca (su skill) y respeta su lista de "lo que nunca debe hacer".
+
+**En código:** `import {slideLeft, slideUp, fadeIn, EASE, ZONA_SEGURA, dentroDeZona} from '../movimiento';` → `style={slideUp(frame, t0, {salida: hasta})}`. El texto que se escribe letra por letra (con tecla) sigue permitido, porque no es animación de movimiento; cada palabra que aparece puede entrar con `fadeIn`.
+
 ## Estructura y ritmo (ad de evento)
 
 1. **Apertura (0–4 s)** sobre el chef: letras YAMAMOTO + `Divisor` con emblema + dato clave en `Caps` (p. ej. "3 DE DICIEMBRE · 7:30 PM").
@@ -66,7 +78,7 @@ Lo que pidió Pau: **"limpio, sencillo pero dinámico"**. Mismo sistema visual e
 
 - **Botón `Reservar`:** píldora roja con contorno rojo separado (como en el póster), "RESERVAR" en Raleway 700 espaciado y debajo "VÍA WHATSAPP". En la invitación late suave (escala ±3 %).
 - **Transición:** cortina roja que corre de izquierda a derecha en 7 cuadros (tipo puerta shoji) cada vez que cambia el tipo de escena (video ↔ tarjeta).
-- Todo entra con suavidad: opacidad y desplazamiento de 30 px con easing cúbico en 0.35 s. Los rebotes (spring) solo en el emblema. Nada de temblores, flashes ni efectos chillones: es elegante.
+- Todo entra con suavidad: opacidad y desplazamiento de 30 px con easing cúbico en 0.35 s. El emblema también entra con `fadeIn`/`slideUp` con ease (sin rebote, por los criterios de animación). Nada de temblores, flashes ni efectos chillones: es elegante.
 
 ## Subtítulos
 

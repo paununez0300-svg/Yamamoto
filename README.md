@@ -9,3 +9,13 @@ Todo lo necesario para editar videos y ads de Yamamoto (restaurante japonés) co
 - `sfx/`: los sonidos que usa (taiko, corte, whoosh, pop, tecla, ding), sintetizados con ffmpeg y sin derechos de autor.
 
 Regla principal: limpio, sencillo pero dinámico. Mismo sistema visual en todos los videos, con gráficos nuevos según lo que diga cada guion.
+
+## Criterios de animación (obligatorios desde nov 2026)
+
+1. Solo `slideLeft`, `slideUp`, `fadeIn` (sin rebotes, giros, temblores ni cosas que se mecen).
+2. Ease in + ease out en todo.
+3. Motion blur mientras algo se mueve.
+4. Zonas seguras de la plataforma (Instagram Reels: x 60–930, y 220–1500).
+5. Identidad de la marca: fuentes, colores y lo que nunca se hace.
+
+Código listo en `codigo/movimiento.ts` (va en `editor-video/src/movimiento.ts` del repo PauTheCreative). Los videos ya aprobados no se tocaron; aplica a los nuevos.
