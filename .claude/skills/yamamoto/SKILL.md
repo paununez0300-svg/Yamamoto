@@ -50,6 +50,15 @@ Lo que pidió Pau: **"limpio, sencillo pero dinámico"**. Mismo sistema visual e
 - El audio va en una capa aparte (`<Audio>` del video base) y el video va `muted`, para que la voz siga sonando sobre las tarjetas a pantalla completa.
 - **Revisa huecos en el audio original:** el video del ronqueo traía ~0.45 s de silencio digital (−80 dB) a media frase y Pau lo oyó como "se corta el audio". Mide el RMS por cada 25 ms al final de cada frase y corta esos huecos con `corte_base.py`, sin cambiar el `--pad` (cambiarlo mueve todos los tiempos).
 
+## Narrativa: un chisme con valor (regla de Pau para TODO lo que pida)
+
+Todo guion, video, carrusel o caption se cuenta como un chisme que vale la pena: dinámico, cercano, con ganas de contarlo.
+1. **Hook que abre un ciclo** en 1–2 s: la afirmación fuerte + la promesa de lo que viene ("y lo que las reemplaza te lo cuento al final 👀", "te cuento un chisme 🤫").
+2. **Ritmo:** cada sección agrega algo nuevo (un dato, un ejemplo, un chat, una comparación); nada de párrafos de relleno.
+3. **Recordatorio a la mitad** que mantiene el ciclo abierto ("pero espérate…", "y ahora sí…").
+4. **Lo más interesante va al final**, justo antes del CTA: el remate, el giro o la revelación (p. ej. "y lo más fuerte: es el mismo sistema con el que estamos creciendo esta cuenta 🧪"). Nunca lo gastes al inicio.
+5. **CTA** después del remate, corto.
+
 ## Criterios de animación: que no parezca editado con IA (obligatorio en TODOS los videos)
 
 Pau los adoptó de una referencia (reel "5 criterios que le debes dar a Claude para que tus videos no parezcan editados con IA", nov 2026). Mandan sobre cualquier animación anterior de esta skill.
