@@ -50,7 +50,7 @@ Lo que pidió Pau: **"limpio, sencillo pero dinámico"**. Mismo sistema visual e
 - El audio va en una capa aparte (`<Audio>` del video base) y el video va `muted`, para que la voz siga sonando sobre las tarjetas a pantalla completa.
 - **Revisa huecos en el audio original:** el video del ronqueo traía ~0.45 s de silencio digital (−80 dB) a media frase y Pau lo oyó como "se corta el audio". Mide el RMS por cada 25 ms al final de cada frase y corta esos huecos con `corte_base.py`, sin cambiar el `--pad` (cambiarlo mueve todos los tiempos).
 
-## Narrativa: piensa como director de cine (regla de Pau para TODO lo que pida)
+## Narrativa: piensa como director de cine (regla de Pau para TODOS los videos de TODAS las marcas)
 
 Todo guion, video, carrusel o caption se cuenta como una película, no como una lista. Pau rechazó lo literal: nunca anuncies la estructura ("te cuento un chisme", "lo mejor viene al final", "quédate hasta el final", "y ahora sí").
 1. **Arranca en medio de la historia** (in medias res): una escena concreta con tensión desde el cuadro 0. Si no hay personaje real, el protagonista es quien ve ("llevas dos años pagándole a una agencia…"). Nunca inventes casos reales.
@@ -59,6 +59,24 @@ Todo guion, video, carrusel o caption se cuenta como una película, no como una 
 4. **El valor llega en el clímax** (el sistema, la tabla, los pasos) y **cierra con un eco del inicio** (si empezó en "dejas de pagar y todo se apaga", termina en "cada video sigue trabajando aunque dejes de pagar").
 5. **CTA** corto, después del clímax.
 6. En pantalla, sin etiquetas que expliquen la estructura ("EL PROBLEMA", "POR QUÉ SE MUEREN"): la imagen cuenta la escena.
+
+**Plantilla del formato (probada en el reel 05 de the formulab, que Pau aprobó: "¡qué diferencia!"):**
+
+| Momento | Qué pasa | Ejemplo (reel 05) |
+|---|---|---|
+| 1 · escena fría | en medio de la acción, con tensión desde el cuadro 0 | "llevas 2 años pagándole a una agencia" + cobros que se apilan |
+| 2 · el golpe | la consecuencia que duele | "y el mes que dejas de pagar…" → 0 mensajes |
+| 3 · y eso que… | contexto que contradice el golpe | "al principio todo se veía bien" |
+| 4 · pero… | la complicación | el chat: impresiones, no clientes |
+| 5 · así que… | la decisión y su efecto | "dejas de pagar… y todo se apaga 📉" |
+| 6 · y ahí… | la revelación incómoda | "nadie conoció a la persona detrás del logo" |
+| 7 · porque… | la verdad de fondo | "la gente le compra a personas" |
+| 8 · el título | el tema, tarde, como película | "por eso las agencias se están muriendo 🪦" |
+| 9 · clímax con valor | lo que se guarda: pasos, tabla, sistema | agencia ❌ vs orgánico ✅ + sistema en 4 pasos |
+| 10 · eco | cierra la herida del inicio | "y cada video sigue trabajando aunque dejes de pagar" |
+| 11 · CTA | una sola acción | "guárdalo 📌 y comenta ORGÁNICO" |
+
+Aplica igual para un restaurante (Yamamoto, Magnolia: la escena fría es una mesa, un platillo, una noche), un experto (Mau Fuentes: un cliente, un error, un número) o un teaser (la escena fría es el misterio y el "título" es la revelación). El guion de voz en off sigue los mismos conectores.
 
 ## Criterios de animación: que no parezca editado con IA (obligatorio en TODOS los videos)
 
