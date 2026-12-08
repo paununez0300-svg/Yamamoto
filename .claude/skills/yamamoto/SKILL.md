@@ -81,6 +81,26 @@ Referencia de Pau (reel DfDOvols8DU, nov 2026). Código listo en `editor-video/s
 
 Cómo se combinan con los criterios de animación: las entradas y salidas siguen siendo solo slideLeft / slideUp / fadeIn con `EASE` y motion blur; los movimientos propios del efecto (órbita, scroll del celular, barras, trazos, zoom) también van con `EASE`, lentos y sin rebotes. Todo lo que no sea subtítulo va **detrás de la persona** (capa recortada con `persona.py`) salvo la mitad frontal de la órbita, y dentro de `ZONA_SEGURA`. Los subtítulos siguen palabra por palabra y limpios encima de todo. Antes de exportar, el panel de aprobación lista qué efecto va en cada sección.
 
+## Catálogo 2: 10 efectos "de journal" + emojis
+
+Referencia de Pau (reel DgiSOp3JCCJ, dic 2026). Mismo archivo `src/efectos.tsx`, componentes 11–20. Se combinan con el catálogo 1 bajo la misma regla: **un efecto por sección**, solo si ilustra lo que se dice, con los criterios de animación (nada rebota ni gira: las inclinaciones son fijas) y los colores/fuentes de la marca.
+
+| # | Efecto | Componente | Cuándo usarlo |
+|---|---|---|---|
+| 11 | **Sticker que aparece** cuando lo nombras | `StickerAparece` (imagen o emoji) | objetos o ideas concretas; detrás de la persona |
+| 12 | **Polaroid**: el video dentro de un marco polaroid con pie a mano | `rompeMarco()` + `Polaroid` | un momento personal, un "antes", un recuerdo |
+| 13 | **Letra a mano** que se escribe sola | `LetraMano` | una frase íntima o de journal (en la fuente "a mano" de la marca) |
+| 14 | **Resaltador** detrás de la palabra mientras se dice | `Resaltador` | la palabra clave de una frase o de un subtítulo |
+| 15 | **Notas del celular** que se teclean | `NotaIphone` | ideas, listas rápidas, "apúntalo" |
+| 16 | **Chat** de WhatsApp/iMessage que va llegando | `Chat` | conversaciones con clientes, objeciones, preguntas frecuentes |
+| 17 | **Moodboard** tipo Pinterest | `Moodboard` | inspiración, estética, referencias |
+| 18 | **Portada de revista** detrás de la persona | `PortadaRevista` | presentaciones, "edición especial", resultados |
+| 19 | **Planner** con pendientes que se palomean | `Planner` | pasos, procesos, rutinas, la semana de contenido |
+| 20 | **Fotos desplegadas** detrás | `FotosDetras` | trabajos, clientes, resultados (solo fotos reales y con permiso) |
+| + | **Índice** del video arriba con el punto actual resaltado | `Indice` | listas de varios puntos: ayuda a quedarse y a guardar |
+
+**Emojis (pedido de Pau):** úsalos en textos en pantalla, chats, notas y planners. Máximo uno por frase, al final, y que diga algo (📉 caída, 💸 dinero, ✅/❌ comparar, 📌 guárdalo). Se renderizan con Noto Color Emoji (`EMOJI` en `efectos.tsx`, ponlo al final de la pila de fuentes). En subtítulos palabra por palabra, no.
+
 ## Estructura y ritmo (ad de evento)
 
 1. **Apertura (0–4 s)** sobre el chef: letras YAMAMOTO + `Divisor` con emblema + dato clave en `Caps` (p. ej. "3 DE DICIEMBRE · 7:30 PM").

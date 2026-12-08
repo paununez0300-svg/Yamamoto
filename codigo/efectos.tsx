@@ -227,3 +227,182 @@ export const MarcoCamara: React.FC<{p: number; factor: number; color: string; fo
     </AbsoluteFill>
   );
 };
+
+// ============================================================================
+// Catálogo 2 (referencia de Pau, dic 2026, reel DgiSOp3JCCJ): 10 efectos "de journal" + emojis.
+// Mismas reglas: entradas con slideUp/slideLeft/fadeIn + EASE + motion blur; nada rebota ni gira
+// (las inclinaciones son fijas, no animadas); detrás de la persona salvo resaltador, notas y chat.
+// 11 StickerAparece  sticker/emoji que aparece cuando se nombra (fadeIn + slideUp corto)
+// 12 Polaroid        el video (o una foto) dentro de un marco polaroid con pie a mano
+// 13 LetraMano       texto en Caveat que "se escribe solo" (se destapa de izquierda a derecha con ease)
+// 14 Resaltador      marca de resaltador que se pinta detrás de una palabra mientras se dice
+// 15 NotaIphone      nota del celular donde el texto se va tecleando
+// 16 Chat            burbujas de WhatsApp/iMessage que van llegando
+// 17 Moodboard       tablero tipo Pinterest de fotos/colores
+// 18 PortadaRevista  cabecera de revista gigante detrás de la persona + titulares
+// 19 Planner         agenda con pendientes que se van palomeando
+// 20 FotosDetras     fotos desplegadas detrás de la persona
+// +  Indice          lista de los puntos del video arriba, con el actual resaltado
+// Emojis: Noto Color Emoji; 1 por frase como máximo, al final, y que diga algo (no de relleno).
+// ============================================================================
+export const EMOJI = "'Noto Color Emoji', 'Apple Color Emoji'";
+
+export const StickerAparece: React.FC<{t: number; hasta: number; x: number; y: number; tam?: number; emoji?: string; src?: string; r?: number}> = ({t, hasta, x, y, tam = 120, emoji, src, r = 0}) => {
+  const frame = useCurrentFrame();
+  if (frame < fr(t) || frame > fr(hasta)) return null;
+  return (
+    <div style={{position: 'absolute', left: x, top: y, ...slideUp(frame, t, {salida: hasta, distancia: 30, dur: 0.35})}}>
+      <div style={{transform: `rotate(${r}deg)`, fontFamily: EMOJI, fontSize: tam, lineHeight: 1}}>{src ? <img src={src} style={{width: tam}} /> : emoji}</div>
+    </div>
+  );
+};
+
+// marco de polaroid alrededor de una caja (para el video: escala el video a la caja con rompeMarco y pinta esto encima)
+export const Polaroid: React.FC<{p: number; caja: Caja; pie?: string; font: string; tinta: string; r?: number}> = ({p, caja, pie, font, tinta, r = 0}) => p < 0.01 ? null : (
+  <div style={{position: 'absolute', left: caja.x - 26, top: caja.y - 26, width: caja.w + 52, height: caja.h + 150, background: '#fbfaf7', boxShadow: '0 22px 50px rgba(0,0,0,.3)', transform: `rotate(${r}deg)`, opacity: p,
+    clipPath: `polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,26px 26px,26px ${caja.h + 26}px,${caja.w + 26}px ${caja.h + 26}px,${caja.w + 26}px 26px,26px 26px)`}}>
+    {pie && <div style={{position: 'absolute', left: 0, right: 0, bottom: 34, textAlign: 'center', fontFamily: font, fontWeight: 700, fontSize: 64, color: tinta}}>{pie}</div>}
+  </div>
+);
+
+export const LetraMano: React.FC<{t: number; hasta: number; x: number; y: number; w?: number; texto: React.ReactNode; font: string; color: string; tam?: number; dur?: number; centro?: boolean}> = ({t, hasta, x, y, w = 840, texto, font, color, tam = 72, dur = 0.9, centro = true}) => {
+  const frame = useCurrentFrame();
+  if (frame < fr(t) || frame > fr(hasta)) return null;
+  const p = prog(frame, t, dur);
+  return (
+    <div style={{position: 'absolute', left: x, top: y, width: w, textAlign: centro ? 'center' : 'left', fontFamily: font, fontWeight: 700, fontSize: tam, lineHeight: 1.05, color,
+      clipPath: `inset(-20% ${100 - p * 100}% -20% -2%)`, opacity: 1 - (fadeIn(frame, hasta - 0.35, {dur: 0.35}).opacity as number)}}>{texto}</div>
+  );
+};
+
+// envuelve una palabra: el resaltador se pinta de izquierda a derecha detrás de ella
+export const Resaltador: React.FC<{t: number; color: string; dur?: number; children: React.ReactNode}> = ({t, color, dur = 0.45, children}) => {
+  const frame = useCurrentFrame();
+  const p = prog(frame, t, dur);
+  return (
+    <span style={{position: 'relative', display: 'inline-block'}}>
+      <span style={{position: 'absolute', left: '-4%', right: '-4%', top: '38%', bottom: '2%', background: color, borderRadius: 6, transform: `scaleX(${p}) rotate(-1deg)`, transformOrigin: 'left center', zIndex: 0}} />
+      <span style={{position: 'relative', zIndex: 1}}>{children}</span>
+    </span>
+  );
+};
+
+// nota del celular que se teclea (cps: caracteres por segundo)
+export const NotaIphone: React.FC<{t: number; hasta: number; x: number; y: number; w?: number; titulo?: string; lineas: string[]; font: string; acento: string; cps?: number}> = ({t, hasta, x, y, w = 560, titulo = 'Notas', lineas, font, acento, cps = 22}) => {
+  const frame = useCurrentFrame();
+  if (frame < fr(t) || frame > fr(hasta)) return null;
+  const total = Math.max(0, Math.floor((frame - fr(t + 0.35)) / FPS * cps));
+  let quedan = total;
+  const vis = lineas.map((l) => { const s = l.slice(0, Math.max(0, quedan)); quedan -= l.length; return s; });
+  const cursor = Math.floor(frame / 15) % 2 === 0;
+  return (
+    <div style={{position: 'absolute', left: x, top: y, width: w, ...slideUp(frame, t, {salida: hasta, distancia: 60})}}>
+      <div style={{background: '#fff', borderRadius: 26, padding: '22px 28px 28px', boxShadow: '0 18px 44px rgba(0,0,0,.22)', fontFamily: font}}>
+        <div style={{display: 'flex', justifyContent: 'space-between', color: acento, fontSize: 24, fontWeight: 700, marginBottom: 14}}><span>‹ {titulo}</span><span>OK</span></div>
+        {vis.map((l, i) => (l || i === 0) && <div key={i} style={{fontSize: i === 0 ? 40 : 32, fontWeight: i === 0 ? 800 : 500, color: '#19191E', lineHeight: 1.25, minHeight: i === 0 ? 50 : 0, fontFamily: `${font}, ${EMOJI}`}}>{l}{cursor && l.length > 0 && l.length < lineas[i].length ? '|' : ''}</div>)}
+      </div>
+    </div>
+  );
+};
+
+export type Burbuja = {t: number; texto: string; mia?: boolean};
+export const Chat: React.FC<{hasta: number; x: number; y: number; w?: number; burbujas: Burbuja[]; font: string; colorMia: string; colorOtra: string; tintaMia: string; tintaOtra: string; nombre?: string}> = ({hasta, x, y, w = 820, burbujas, font, colorMia, colorOtra, tintaMia, tintaOtra, nombre}) => {
+  const frame = useCurrentFrame();
+  if (frame > fr(hasta) || frame < fr(burbujas[0]?.t ?? 0)) return null;
+  return (
+    <div style={{position: 'absolute', left: x, top: y, width: w, display: 'flex', flexDirection: 'column', gap: 14, fontFamily: `${font}, ${EMOJI}`, ...fadeIn(frame, burbujas[0].t, {salida: hasta})}}>
+      {nombre && <div style={{textAlign: 'center', fontSize: 26, fontWeight: 700, color: '#8a8790', marginBottom: 6}}>{nombre}</div>}
+      {burbujas.map((b, i) => frame < fr(b.t) ? null : (
+        <div key={i} style={{alignSelf: b.mia ? 'flex-end' : 'flex-start', maxWidth: '78%', ...slideUp(frame, b.t, {distancia: 40, dur: 0.35})}}>
+          <div style={{background: b.mia ? colorMia : colorOtra, color: b.mia ? tintaMia : tintaOtra, fontSize: 36, fontWeight: 600, lineHeight: 1.25, padding: '16px 24px', borderRadius: 30,
+            borderBottomRightRadius: b.mia ? 8 : 30, borderBottomLeftRadius: b.mia ? 30 : 8, boxShadow: '0 6px 16px rgba(0,0,0,.12)'}}>{b.texto}</div>
+        </div>
+      ))}
+    </div>
+  );
+};
+
+export const Moodboard: React.FC<{t: number; hasta: number; x: number; y: number; w?: number; piezas: {src?: string; color?: string; h: number}[]; busqueda?: string; font: string}> = ({t, hasta, x, y, w = 840, piezas, busqueda, font}) => {
+  const frame = useCurrentFrame();
+  if (frame < fr(t) || frame > fr(hasta)) return null;
+  const cols: typeof piezas[] = [[], [], []];
+  piezas.forEach((p, i) => cols[i % 3].push(p));
+  return (
+    <div style={{position: 'absolute', left: x, top: y, width: w, ...fadeIn(frame, t, {salida: hasta})}}>
+      {busqueda && <div style={{background: '#efedf0', borderRadius: 40, padding: '14px 26px', fontFamily: font, fontSize: 28, color: '#55525a', marginBottom: 16}}>🔍 {busqueda}</div>}
+      <div style={{display: 'flex', gap: 12}}>
+        {cols.map((c, ci) => <div key={ci} style={{flex: 1, display: 'flex', flexDirection: 'column', gap: 12}}>
+          {c.map((p, k) => { const tt = t + 0.2 + (k * 3 + ci) * 0.12; return frame < fr(tt) ? null : (
+            <div key={k} style={{height: p.h, borderRadius: 18, overflow: 'hidden', background: p.color ?? '#ddd', ...slideUp(frame, tt, {distancia: 40, dur: 0.4})}}>{p.src && <img src={p.src} style={{width: '100%', height: '100%', objectFit: 'cover'}} />}</div>
+          ); })}
+        </div>)}
+      </div>
+    </div>
+  );
+};
+
+// cabecera de revista (va DETRÁS de la persona) + titulares al frente
+export const PortadaRevista: React.FC<{t: number; hasta: number; cabecera: string; edicion?: string; titulares?: string[]; serif: string; font: string; color: string}> = ({t, hasta, cabecera, edicion, titulares = [], serif, font, color}) => {
+  const frame = useCurrentFrame();
+  if (frame < fr(t) || frame > fr(hasta)) return null;
+  return (
+    <AbsoluteFill style={{...fadeIn(frame, t, {salida: hasta})}}>
+      {edicion && <div style={{position: 'absolute', top: 240, left: 0, right: 0, textAlign: 'center', fontFamily: font, fontSize: 22, letterSpacing: 6, color}}>{edicion}</div>}
+      <div style={{position: 'absolute', top: 270, left: 0, right: 0, textAlign: 'center', fontFamily: serif, fontSize: 250, lineHeight: 1, letterSpacing: -4, color, ...slideUp(frame, t, {distancia: 50})}}>{cabecera}</div>
+      {titulares.map((ti, i) => <div key={i} style={{position: 'absolute', left: 80, top: 1080 + i * 90, width: 420, fontFamily: font, fontWeight: 800, fontSize: 44, lineHeight: 1, color, ...slideLeft(frame, t + 0.4 + i * 0.3, {distancia: 50})}}>{ti}</div>)}
+    </AbsoluteFill>
+  );
+};
+
+export type Pendiente = {texto: string; t: number; hecho?: number};
+export const Planner: React.FC<{t: number; hasta: number; x: number; y: number; w?: number; titulo: string; pendientes: Pendiente[]; font: string; mano: string; tinta: string; marca: string; papel?: string}> = ({t, hasta, x, y, w = 620, titulo, pendientes, font, mano, tinta, marca, papel = '#fffdf6'}) => {
+  const frame = useCurrentFrame();
+  if (frame < fr(t) || frame > fr(hasta)) return null;
+  return (
+    <div style={{position: 'absolute', left: x, top: y, width: w, ...slideUp(frame, t, {salida: hasta, distancia: 70})}}>
+      <div style={{background: papel, borderRadius: 10, padding: '28px 34px 30px', boxShadow: '0 18px 44px rgba(0,0,0,.22)', transform: 'rotate(-1.5deg)', backgroundImage: 'repeating-linear-gradient(transparent 0 58px, #e8e2d8 58px 60px)'}}>
+        <div style={{fontFamily: mano, fontWeight: 700, fontSize: 60, color: tinta, marginBottom: 6}}>{titulo}</div>
+        {pendientes.map((p, i) => {
+          if (frame < fr(p.t)) return null;
+          const h = p.hecho !== undefined ? prog(frame, p.hecho, 0.35) : 0;
+          return (
+            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 18, height: 60, ...fadeIn(frame, p.t, {dur: 0.3})}}>
+              <span style={{flex: 'none', width: 34, height: 34, border: `3px solid ${tinta}`, borderRadius: 6, position: 'relative'}}>
+                <svg width="44" height="40" viewBox="0 0 44 40" style={{position: 'absolute', left: -2, top: -10, overflow: 'visible'}}><path d="M4 22 L16 34 L42 2" stroke={marca} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - h} /></svg>
+              </span>
+              <span style={{fontFamily: `${font}, ${EMOJI}`, fontWeight: 700, fontSize: 36, color: tinta, opacity: 1 - 0.45 * h, textDecoration: h > 0.95 ? 'line-through' : 'none', textDecorationColor: marca, textDecorationThickness: 3}}>{p.texto}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+export type Foto = {src?: string; color?: string; x: number; y: number; w: number; h: number; r: number; t: number};
+export const FotosDetras: React.FC<{hasta: number; fotos: Foto[]}> = ({hasta, fotos}) => {
+  const frame = useCurrentFrame();
+  return (
+    <>{fotos.map((ft, i) => frame < fr(ft.t) || frame > fr(hasta) ? null : (
+      <div key={i} style={{position: 'absolute', left: ft.x, top: ft.y, ...slideUp(frame, ft.t, {salida: hasta, distancia: 50})}}>
+        <div style={{width: ft.w, height: ft.h, background: '#fff', padding: 10, transform: `rotate(${ft.r}deg)`, boxShadow: '0 12px 28px rgba(0,0,0,.25)'}}>
+          <div style={{width: '100%', height: '100%', background: ft.color ?? '#ccc', overflow: 'hidden'}}>{ft.src && <img src={ft.src} style={{width: '100%', height: '100%', objectFit: 'cover'}} />}</div>
+        </div>
+      </div>
+    ))}</>
+  );
+};
+
+// índice del video arriba a la izquierda, con el punto actual resaltado
+export const Indice: React.FC<{t: number; hasta: number; x?: number; y?: number; puntos: {texto: string; desde: number}[]; font: string; fondo: string; tinta: string; acento: string}> = ({t, hasta, x = 80, y = 240, puntos, font, fondo, tinta, acento}) => {
+  const frame = useCurrentFrame();
+  if (frame < fr(t) || frame > fr(hasta)) return null;
+  const seg = frame / FPS;
+  let actual = -1;
+  puntos.forEach((p, i) => { if (seg >= p.desde) actual = i; });
+  return (
+    <div style={{position: 'absolute', left: x, top: y, background: fondo, borderRadius: 18, padding: '14px 20px', fontFamily: `${font}, ${EMOJI}`, ...fadeIn(frame, t, {salida: hasta})}}>
+      {puntos.map((p, i) => <div key={i} style={{fontSize: 24, fontWeight: i === actual ? 800 : 600, lineHeight: 1.45, color: i === actual ? acento : tinta, opacity: i < actual ? 0.55 : 1, textDecoration: i < actual ? 'line-through' : 'none'}}>{i === actual ? '▸ ' : ''}{p.texto}</div>)}
+    </div>
+  );
+};
