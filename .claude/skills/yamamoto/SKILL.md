@@ -62,6 +62,8 @@ Pau los adoptó de una referencia (reel "5 criterios que le debes dar a Claude p
 
 **En código:** `import {slideLeft, slideUp, fadeIn, EASE, ZONA_SEGURA, dentroDeZona} from '../movimiento';` → `style={slideUp(frame, t0, {salida: hasta})}`. El texto que se escribe letra por letra (con tecla) sigue permitido, porque no es animación de movimiento; cada palabra que aparece puede entrar con `fadeIn`.
 
+**Velocidad (Pau, dic 2026):** las apariciones de 0.45 s se sienten lentas. En textos, tarjetas, burbujas y pendientes usa `POP` (`{dur: 0.2, distancia: 28}` de `movimiento.ts`): rápido como un pop pero sin rebote. Los dibujos (garabato, resaltador, palomita) van en 0.25–0.3 s.
+
 ## Catálogo de 10 efectos para que el video no se vea plano (obligatorio pensarlo en TODOS los videos)
 
 Referencia de Pau (reel DfDOvols8DU, nov 2026). Código listo en `editor-video/src/efectos.tsx` (copia en `codigo/` de cada repo de marca). Cada reel nuevo usa **un efecto por sección del guion** (en un reel de 30 s salen 5–8), cada uno donde ilustre lo que se dice y nunca dos a la vez y siempre con los colores/fuentes de la marca:

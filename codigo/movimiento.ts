@@ -17,7 +17,10 @@ const fr = (s: number) => Math.round(s * FPS);
 
 // Curva "ease in-out" (arranca y frena suave). Es la única curva que se usa.
 export const EASE = Easing.bezier(0.42, 0, 0.58, 1);
-export const DURACION = 0.45; // s que tarda una entrada o salida
+export const DURACION = 0.45;
+// Pau (dic 2026): las apariciones se sienten lentas → "pop" = aparición rápida (0.2 s, recorrido corto),
+// sigue siendo slide/fade con EASE y motion blur, SIN rebote ni escala que se pase. Úsalo como default en textos y tarjetas.
+export const POP = {dur: 0.2, distancia: 28}; // s que tarda una entrada o salida
 
 type Opc = {dur?: number; distancia?: number; salida?: number; blur?: number};
 

@@ -251,7 +251,7 @@ export const StickerAparece: React.FC<{t: number; hasta: number; x: number; y: n
   const frame = useCurrentFrame();
   if (frame < fr(t) || frame > fr(hasta)) return null;
   return (
-    <div style={{position: 'absolute', left: x, top: y, ...slideUp(frame, t, {salida: hasta, distancia: 30, dur: 0.35})}}>
+    <div style={{position: 'absolute', left: x, top: y, ...slideUp(frame, t, {salida: hasta, distancia: 28, dur: 0.2})}}>
       <div style={{transform: `rotate(${r}deg)`, fontFamily: EMOJI, fontSize: tam, lineHeight: 1}}>{src ? <img src={src} style={{width: tam}} /> : emoji}</div>
     </div>
   );
@@ -276,7 +276,7 @@ export const LetraMano: React.FC<{t: number; hasta: number; x: number; y: number
 };
 
 // envuelve una palabra: el resaltador se pinta de izquierda a derecha detrás de ella
-export const Resaltador: React.FC<{t: number; color: string; dur?: number; children: React.ReactNode}> = ({t, color, dur = 0.45, children}) => {
+export const Resaltador: React.FC<{t: number; color: string; dur?: number; children: React.ReactNode}> = ({t, color, dur = 0.3, children}) => {
   const frame = useCurrentFrame();
   const p = prog(frame, t, dur);
   return (
@@ -313,7 +313,7 @@ export const Chat: React.FC<{hasta: number; x: number; y: number; w?: number; bu
     <div style={{position: 'absolute', left: x, top: y, width: w, display: 'flex', flexDirection: 'column', gap: 14, fontFamily: `${font}, ${EMOJI}`, ...fadeIn(frame, burbujas[0].t, {salida: hasta})}}>
       {nombre && <div style={{textAlign: 'center', fontSize: 26, fontWeight: 700, color: '#8a8790', marginBottom: 6}}>{nombre}</div>}
       {burbujas.map((b, i) => frame < fr(b.t) ? null : (
-        <div key={i} style={{alignSelf: b.mia ? 'flex-end' : 'flex-start', maxWidth: '78%', ...slideUp(frame, b.t, {distancia: 40, dur: 0.35})}}>
+        <div key={i} style={{alignSelf: b.mia ? 'flex-end' : 'flex-start', maxWidth: '78%', ...slideUp(frame, b.t, {distancia: 28, dur: 0.2})}}>
           <div style={{background: b.mia ? colorMia : colorOtra, color: b.mia ? tintaMia : tintaOtra, fontSize: 36, fontWeight: 600, lineHeight: 1.25, padding: '16px 24px', borderRadius: 30,
             borderBottomRightRadius: b.mia ? 8 : 30, borderBottomLeftRadius: b.mia ? 30 : 8, boxShadow: '0 6px 16px rgba(0,0,0,.12)'}}>{b.texto}</div>
         </div>
@@ -364,9 +364,9 @@ export const Planner: React.FC<{t: number; hasta: number; x: number; y: number; 
         <div style={{fontFamily: mano, fontWeight: 700, fontSize: 60, color: tinta, marginBottom: 6}}>{titulo}</div>
         {pendientes.map((p, i) => {
           if (frame < fr(p.t)) return null;
-          const h = p.hecho !== undefined ? prog(frame, p.hecho, 0.35) : 0;
+          const h = p.hecho !== undefined ? prog(frame, p.hecho, 0.25) : 0;
           return (
-            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 18, height: 60, ...fadeIn(frame, p.t, {dur: 0.3})}}>
+            <div key={i} style={{display: 'flex', alignItems: 'center', gap: 18, height: 60, ...fadeIn(frame, p.t, {dur: 0.2})}}>
               <span style={{flex: 'none', width: 34, height: 34, border: `3px solid ${tinta}`, borderRadius: 6, position: 'relative'}}>
                 <svg width="44" height="40" viewBox="0 0 44 40" style={{position: 'absolute', left: -2, top: -10, overflow: 'visible'}}><path d="M4 22 L16 34 L42 2" stroke={marca} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={1 - h} /></svg>
               </span>
